@@ -1,0 +1,39 @@
+<mat-card>
+  <form (submit)="onSavePost(postForm)" #postForm="ngForm">
+    <mat-form-field>
+      <input
+        matInput
+        type="text"
+        ngModel
+        name="title"
+        required
+        minlength="3"
+        placeholder="Title"
+      >
+      @if (postForm.controls['title']?.invalid) {
+        <mat-error>Title is required</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <textarea
+        matInput
+        rows="6"
+        ngModel
+        name="content"
+        required
+        placeholder="Content"
+      ></textarea>
+      @if (postForm.controls['content']?.invalid) {
+        <mat-error>Content is required</mat-error>
+      }
+    </mat-form-field>
+    <mat-card-actions>
+      <button
+        matButton="filled"
+        type="submit"
+        [disabled]="!postForm.valid">
+        Save Post
+      </button>
+  </mat-card-actions>
+  </form>
+</mat-card>
